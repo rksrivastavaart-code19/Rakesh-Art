@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meera Kapoor — Art Classes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --canvas: #efeae0;
+    --canvas-2: #e6e0d2;
+    --ink: #23262b;
+    --ink-soft: #4a4d52;
+    --cobalt: #2f5fa8;
+    --ochre: #d9a02c;
+    --sage: #6b8e6b;
+    --brick: #b24c32;
+    --radius: 6px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    line-height: 1.5;
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(255,255,255,0.5), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(0,0,0,0.03), transparent 45%);
+  }
+  h1,h2,h3{ font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -0.01em; }
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  a{ color: inherit; }
+
+  /* brushstroke underline */
+  .brush-underline{
+    display:inline-block;
+    position: relative;
+  }
+  .brush-underline svg{
+    position:absolute;
+    left: -2%;
+    bottom: -0.28em;
+    width: 104%;
+    height: 0.5em;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(239,234,224,0.86);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(35,38,43,0.08);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 0;
+  }
+  .brand{ font-family:'Fraunces', serif; font-weight:700; font-size:1.15rem; }
+  .brand span{ color: var(--cobalt); }
+  nav.dabs{ display:flex; gap: 22px; list-style:none; }
+  nav.dabs a{
+    text-decoration:none; font-size:0.92rem; color: var(--ink);
+    display:flex; align-items:center; gap:7px;
+  }
+  .dab{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .dab.c1{ background: var(--cobalt); }
+  .dab.c2{ background: var(--ochre); }
+  .dab.c3{ background: var(--sage); }
+  .dab.c4{ background: var(--brick); }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding: 96px 0 76px; position: relative; overflow:hidden; }
+  .hero .wrap{ display:grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items:center; }
+  .hero h1{
+    font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+    line-height: 1.08;
+    margin: 18px 0 22px;
+  }
+  .hero p.lead{ font-size: 1.08rem; color: var(--ink-soft); max-width: 46ch; margin-bottom: 30px; }
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:'Work Sans'; font-weight:600; font-size:0.95rem;
+    padding: 13px 24px; border-radius: var(--radius); text-decoration:none;
+    display:inline-block; border: 2px solid var(--ink); transition: transform .15s ease;
+  }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn.primary{ background: var(--ink); color: var(--canvas); }
+  .btn.ghost{ background: transparent; color: var(--ink); }
+
+  /* palette graphic */
+  .palette{
+    position:relative; width: 100%; aspect-ratio: 1/1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .palette svg{ width:100%; height:100%; }
+
+  /* ---------- ABOUT ---------- */
+  section{ padding: 74px 0; }
+  .about .wrap{ display:grid; grid-template-columns: 0.8fr 1.2fr; gap: 54px; align-items:start; }
+  .portrait{
+    aspect-ratio: 4/5; border-radius: var(--radius);
+    background: linear-gradient(155deg, var(--ochre) 0%, var(--brick) 45%, var(--cobalt) 100%);
+    position: relative; overflow:hidden;
+  }
+  .portrait::after{
+    content:"MK"; position:absolute; bottom:18px; right:20px;
+    font-family:'Fraunces', serif; font-size: 2.4rem; color: rgba(255,255,255,0.85);
+  }
+  .about h2{ font-size: 1.9rem; margin-bottom: 18px; }
+  .about p{ color: var(--ink-soft); margin-bottom: 16px; max-width: 58ch; }
+  .facts{ display:flex; gap: 14px; flex-wrap:wrap; margin-top: 22px; }
+  .fact{
+    font-family:'IBM Plex Mono', monospace; font-size: 0.78rem;
+    border: 1px solid rgba(35,38,43,0.18); border-radius: 999px;
+    padding: 7px 14px; display:flex; align-items:center; gap:8px;
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery .section-head{ margin-bottom: 34px; }
+  .section-head h2{ font-size: 1.9rem; margin-top:8px; }
+  .grid-gallery{
+    display:grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 140px; gap: 14px;
+  }
+  .frame{
+    border-radius: var(--radius); position:relative; overflow:hidden;
+    display:flex; align-items:flex-end; padding: 12px;
+  }
+  .frame span{
+    font-family:'IBM Plex Mono', monospace; font-size: 0.7rem; color: rgba(255,255,255,0.92);
+    background: rgba(0,0,0,0.28); padding: 4px 8px; border-radius: 4px;
+  }
+  .frame.g1{ grid-column: span 2; grid-row: span 2; background: linear-gradient(135deg,#7c9de0,#2f5fa8); }
+  .frame.g2{ background: linear-gradient(135deg,#f0c464,#d9a02c); }
+  .frame.g3{ background: linear-gradient(135deg,#9db98f,#6b8e6b); }
+  .frame.g4{ grid-column: span 2; background: linear-gradient(135deg,#d98a6f,#b24c32); }
+  .frame.g5{ background: linear-gradient(135deg,#c7c1e0,#7d6fae); }
+  .frame.g6{ grid-row: span 2; background: linear-gradient(135deg,#e0b8a0,#c17a53); }
+
+  /* ---------- CLASSES ---------- */
+  .classes{ background: var(--canvas-2); }
+  .class-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 34px; }
+  .class-card{
+    background: var(--canvas); border-radius: var(--radius);
+    padding: 26px 24px; border-top: 5px solid var(--cobalt);
+  }
+  .class-card.c2{ border-top-color: var(--ochre); }
+  .class-card.c3{ border-top-color: var(--sage); }
+  .class-card h3{ font-size: 1.2rem; margin-bottom: 10px; }
+  .class-card p{ color: var(--ink-soft); font-size: 0.93rem; margin-bottom: 14px; }
+  .class-meta{ font-family:'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--ink-soft); }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 34px; }
+  .testi{
+    padding: 22px; border-radius: var(--radius); background: #fff8ec;
+    box-shadow: 0 1px 0 rgba(35,38,43,0.06) inset;
+  }
+  .testi p{ font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 14px; }
+  .testi .who{ font-family:'IBM Plex Mono', monospace; font-size: 0.76rem; }
+
+  /* ---------- CONTACT ---------- */
+  .contact{ text-align:center; padding-bottom: 90px; }
+  .contact h2{ font-size: 2.1rem; margin-bottom: 12px; }
+  .contact p.lead{ margin: 0 auto 30px; }
+  .social-row{ display:flex; gap:18px; justify-content:center; margin-top: 26px; font-family:'IBM Plex Mono', monospace; font-size:0.85rem; }
+  .social-row a{ text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+
+  footer{ border-top: 1px solid rgba(35,38,43,0.1); padding: 26px 0; }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color: var(--ink-soft); }
+
+  @media (max-width: 860px){
+    .hero .wrap{ grid-template-columns: 1fr; }
+    .about .wrap{ grid-template-columns: 1fr; }
+    .grid-gallery{ grid-template-columns: repeat(2,1fr); }
+    .class-grid, .testi-grid{ grid-template-columns: 1fr; }
+    nav.dabs{ display:none; }
+    .portrait{ max-width: 260px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">Meera <span>Kapoor</span></div>
+    <ul class="dabs">
+      <li><a href="#about"><span class="dab c1"></span>About</a></li>
+      <li><a href="#gallery"><span class="dab c2"></span>Gallery</a></li>
+      <li><a href="#classes"><span class="dab c3"></span>Classes</a></li>
+      <li><a href="#contact"><span class="dab c4"></span>Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Art classes · Watercolour · Sketching · Acrylic</p>
+      <h1>Learn to see first —<br>the painting follows.</h1>
+      <p class="lead">Small-group and one-on-one art classes for kids and adults, taught out of a sunlit home studio. Twelve years of teaching, one simple idea: looking closely is the whole craft.</p>
+      <div class="cta-row">
+        <a href="#classes" class="btn primary">See class schedule</a>
+        <a href="#gallery" class="btn ghost">View student work</a>
+      </div>
+    </div>
+    <div class="palette">
+      <svg viewBox="0 0 300 300" fill="none">
+        <path d="M150 20c-71 0-129 55-129 123 0 45 27 66 55 66 15 0 22-9 22-20 0-10-8-15-8-27 0-40 33-70 74-70 45 0 76 28 76 68 0 55-45 90-90 90-8 0-14 5-14 13 0 20 20 27 40 27 78 0 124-62 124-140 0-77-63-130-150-130z" fill="#e6e0d2" stroke="#23262b" stroke-width="2"/>
+        <circle cx="95" cy="110" r="17" fill="#2f5fa8"/>
+        <circle cx="150" cy="85" r="17" fill="#d9a02c"/>
+        <circle cx="205" cy="110" r="17" fill="#6b8e6b"/>
+        <circle cx="95" cy="165" r="17" fill="#b24c32"/>
+        <circle cx="150" cy="190" r="17" fill="#7d6fae"/>
+        <circle cx="205" cy="165" r="17" fill="#e0b8a0"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="portrait"></div>
+    <div>
+      <p class="eyebrow">About the teacher</p>
+      <h2>Hi, I'm Meera.</h2>
+      <p>I trained in fine arts and spent six years painting murals before I started teaching. What I love most about a classroom is the moment a student stops copying what they see and starts drawing what they notice — that shift is the whole point.</p>
+      <p>Classes are small on purpose: no more than eight students, so everyone gets real feedback every session, not just a demo to watch.</p>
+      <div class="facts">
+        <span class="fact"><span class="dab c1"></span>12 years teaching</span>
+        <span class="fact"><span class="dab c2"></span>Watercolour &amp; acrylic</span>
+        <span class="fact"><span class="dab c3"></span>Ages 6 to adult</span>
+        <span class="fact"><span class="dab c4"></span>Max 8 per class</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Student &amp; studio work</p>
+      <h2>From the easel this term</h2>
+    </div>
+    <div class="grid-gallery">
+      <div class="frame g1"><span>Watercolour · Age 9</span></div>
+      <div class="frame g2"><span>Still life · Adult studio</span></div>
+      <div class="frame g3"><span>Sketchbook study</span></div>
+      <div class="frame g4"><span>Landscape · Acrylic</span></div>
+      <div class="frame g5"><span>Portrait practice</span></div>
+      <div class="frame g6"><span>Colour theory exercise</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="classes" id="classes">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Weekly schedule</p>
+      <h2>Pick a class</h2>
+    </div>
+    <div class="class-grid">
+      <div class="class-card">
+        <h3>Little Painters</h3>
+        <p>A playful introduction to colour and brushwork for kids who'd rather make a mess than follow a template.</p>
+        <div class="class-meta">Ages 6–10 · Sat 10–11am · ₹1,800/month</div>
+      </div>
+      <div class="class-card c2">
+        <h3>Sketching Foundations</h3>
+        <p>Line, proportion, and shading fundamentals — the groundwork every other medium builds on.</p>
+        <div class="class-meta">Ages 12+ · Tue &amp; Thu 5–6:30pm · ₹2,400/month</div>
+      </div>
+      <div class="class-card c3">
+        <h3>Adult Studio</h3>
+        <p>An unhurried weekend session for adults returning to painting, working in watercolour or acrylic.</p>
+        <div class="class-meta">Adults · Sun 10am–12pm · ₹3,000/month</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What parents &amp; students say</p>
+      <h2 class="brush-underline">In their words</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi">
+        <p>My daughter went from refusing to draw in front of anyone to asking for extra homework. Meera ma'am is endlessly patient.</p>
+        <div class="who">— Parent, Little Painters</div>
+      </div>
+      <div class="testi">
+        <p>I hadn't picked up a brush in fifteen years. This class brought it all back, minus the fear of doing it "wrong."</p>
+        <div class="who">— Student, Adult Studio</div>
+      </div>
+      <div class="testi">
+        <p>Small class sizes make a real difference — actual feedback every week, not just a demo.</p>
+        <div class="who">— Parent, Sketching Foundations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Get in touch</p>
+    <h2>Come paint with us.</h2>
+    <p class="lead" style="max-width:44ch;">New batches open at the start of every month. Message on WhatsApp or Instagram for a trial class.</p>
+    <a href="#" class="btn primary">Book a trial class</a>
+    <div class="social-row">
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">meera.art@email.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Meera Kapoor Art Studio</span>
+    <span>Made with care, one brushstroke at a time.</span>
+  </div>
+</footer>
+
+</body>
+</html>
